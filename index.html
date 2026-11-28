@@ -1,3 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City Cruiser - Top-Down Driving</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#111;color:#fff;font-family:"Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#game{position:fixed;inset:0;display:block;cursor:crosshair}
+#hud{position:fixed;inset:0;pointer-events:none}
+#controls{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:6px;padding:10px 14px;background:rgba(10,12,18,.62);border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:12px;backdrop-filter:blur(6px)}
+#controls b{letter-spacing:.16em;color:#ffb84d;font-size:11px}
+kbd{display:inline-block;min-width:28px;padding:1px 6px;margin-right:7px;text-align:center;background:#262b36;border:1px solid #4a5163;border-bottom-width:3px;border-radius:5px;font:600 11px ui-monospace,Consolas,monospace}
+#buttons{position:absolute;top:14px;right:14px;display:flex;gap:8px;pointer-events:auto}
+button{cursor:pointer;color:#fff;background:rgba(10,12,18,.7);border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:9px 13px;font:600 14px inherit;font-family:inherit;transition:.15s}
+button:hover{background:#ffb84d;color:#111;border-color:#ffb84d}
+#mini{position:absolute;left:16px;bottom:16px;width:200px;height:200px;border-radius:50%;border:3px solid rgba(255,255,255,.75);box-shadow:0 0 0 4px rgba(0,0,0,.35),0 6px 24px rgba(0,0,0,.6);background:#111}
+#speedo{position:absolute;right:20px;bottom:16px;width:220px;height:130px;text-align:center;text-shadow:0 2px 6px #000}
+#speedo canvas{position:absolute;inset:0}
+#kmh{position:absolute;left:0;right:0;top:58px;font:700 42px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+#speedo small{position:absolute;left:0;right:0;top:106px;font-size:11px;letter-spacing:.3em;color:#ffb84d}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,7,12,.6);backdrop-filter:blur(5px);z-index:10}
+.overlay.hidden{display:none}
+.panel{width:min(92vw,420px);padding:30px;text-align:center;background:linear-gradient(160deg,#1b2030,#0e1119);border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.panel h1{letter-spacing:.18em;font-size:26px;color:#ffb84d;margin-bottom:10px}
+.panel p{font-size:14px;color:#b9c0d0;margin-bottom:22px;line-height:1.5}
+.big{width:100%;padding:14px;font-size:18px;letter-spacing:.2em;background:#ffb84d;color:#111;border-color:#ffb84d;margin-bottom:12px}
+.big:hover{background:#fff;border-color:#fff}
+.row{display:flex;gap:8px;justify-content:center}
+.row button{flex:1;font-size:13px}
+@media (max-width:760px),(max-height:560px){#controls{display:none}#mini{width:130px;height:130px}#speedo{transform:scale(.75);transform-origin:right bottom}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div id="controls">
+    <b>CONTROLS</b>
+    <span><kbd>W</kbd>Gas</span>
+    <span><kbd>S</kbd>Brake / Reverse</span>
+    <span><kbd>Mouse</kbd>Steer toward cursor</span>
+    <span><kbd>Space</kbd>Handbrake / Drift</span>
+    <span><kbd>R</kbd>Reset car</span>
+    <span><kbd>Esc</kbd>Pause &nbsp;<kbd>F</kbd>Fullscreen</span>
+  </div>
+  <div id="buttons">
+    <button data-a="pause" title="Pause (Esc)">&#10074;&#10074;</button>
+    <button data-a="restart" title="Restart">&#10227;</button>
+    <button data-a="snd" title="Sound">&#128266;</button>
+    <button data-a="fs" title="Fullscreen (F)">&#9974;</button>
+  </div>
+  <canvas id="mini" width="200" height="200"></canvas>
+  <div id="speedo">
+    <canvas id="gauge" width="220" height="130"></canvas>
+    <div id="kmh">0</div>
+    <small>KM/H</small>
+  </div>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="panel">
+    <h1 id="mtitle">CITY CRUISER</h1>
+    <p id="mtext">Free-roam the city. Steer with the mouse, drift with Space.</p>
+    <button class="big" data-a="play" id="bPlay">START</button>
+    <div class="row">
+      <button data-a="restart">Restart</button>
+      <button data-a="fs">Fullscreen</button>
+      <button data-a="snd">Sound</button>
+    </div>
+  </div>
+</div>
+
+<script>
 (() => {
 'use strict';
 /* ================= setup ================= */
@@ -462,3 +537,6 @@ mx = innerWidth / 2 + 100; my = innerHeight / 2;
 
 restart(); setRunning(false, true); requestAnimationFrame(frame);
 })();
+</script>
+</body>
+</html>
